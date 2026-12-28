@@ -78,7 +78,7 @@ public class Person {
 
     @Override
     public String toString(){
-        return "Person{" + id +
+        return "Person{№" + id +
                 ", firstname='" + firstName + '\'' +
                 ", lastname='" + lastName + '\'' +
                 ", age=" + age + ", gender=" + getGender() + '}';

@@ -13,8 +13,10 @@ public class Main {
 
         Scanner input = new Scanner(System.in);
 
+        /*Doctor doctor = new Doctor("ktoo", "to", 100, "male", "Janitor", 15);
+
         Object obj = doctor;
-        System.out.println(obj);
+        System.out.println(obj);*/
 
         Person person1 = new Person(input.next(), input.next(), input.nextInt(), input.next());
 

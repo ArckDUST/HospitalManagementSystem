@@ -8,6 +8,7 @@ public class Main {
         Doctor[] doctors =  new Doctor[3];
         doctors[0] = new Doctor("Mario", "Spaghetti", 35, "male", "Throatologist", 0);
         doctors[1] = new Doctor("Gaielord", "Focker", 27, "male", "Obstetrician", 15000);
+        doctors[2] = new Doctor();
         doctors[2].setFirstName("Ulbolsyn");
         doctors[2].setLastName("Kyzboldynova");
         doctors[2].setAge(22);
@@ -18,6 +19,7 @@ public class Main {
         Patient[] patients = new Patient[3];
         patients[0] = new Patient("Hironuka", "Poroyale", 37, "male", "Broken arm", 0);
         patients[1] = new Patient("Atanbergen", "Uzaksakal", 89, "male", "Alzheimer", 15000000);
+        patients[2] = new Patient();
         patients[2].setFirstName("Evgeniya");
         patients[2].setLastName("Aperdosiyeva");
         patients[2].setDiagnosis("Flu");
@@ -35,29 +37,60 @@ public class Main {
                 new Appointment(patients[1], doctors[1], "2026-12-29", "10:00", "255"),
         };
 
-        for (Department department : departments){
-            department.displayInfo();
-            System.out.println();
+        int vybor;
+        Scanner input = new Scanner(System.in);
+
+        do{
+            System.out.println("1 — Display all patients.");
+            System.out.println("2 — Display all doctors.");
+            System.out.println("3 — Display departments and their doctors.");
+            System.out.println("4 — Display appointments and their details.");
+            System.out.println("5 — Find a person by ID.");
+            System.out.println("6 — Add a patient charge.");
+            System.out.println("7 — Pay a patient bill.");
+            System.out.println("8 — Update a doctor’s specialization.");
+            System.out.println("0 — Exit.");
+
+            vybor = choiceInt(input, "What do you need?:");
+
+            switch(vybor){
+                case 0 -> System.out.println("Come back please :cry:");
+                case 1 -> {
+                    for(Patient patient : patients){
+                        System.out.println(patient);
+                    }
+                }
+                case 2 -> {
+                    for(Doctor doctor : doctors){
+                        System.out.println(doctor);
+                    }
+                }
+                case 3 -> {
+                    for(Department department : departments){
+                        System.out.println(department);
+                    }
+                }
+                case 4 -> {
+                    for(Appointment appointment : appointments){
+                        System.out.println(appointment);
+                    }
+                }
+                //case 2, 3, 4, 5 -> complexOptions(scanner, items, vybor);
+                default -> System.out.println("Invalid command, try again.");
+            }
+        } while(vybor != 0);
+
+
         }
-        for (Appointment appointment : appointments){
-            appointment.displayInfo();
-            System.out.println();
+
+    private static int choiceInt(Scanner scanner, String s) {
+        System.out.print(s);
+
+        while (!scanner.hasNextInt()) {
+            scanner.next();
+            System.out.print("Input an integer value: ");
         }
 
-        doctors[0].setSpecialization("Endoscopist");
-        System.out.println();
-        System.out.println();
-        System.out.println();
-        appointments[1].displayInfo();
-
-        //Scanner input = new Scanner(System.in);
-
-        System.out.println();
-        System.out.println();
-        System.out.println();
-        Object obj = doctors[0];
-        System.out.println(obj);
-
-
+        return scanner.nextInt();
     }
 }

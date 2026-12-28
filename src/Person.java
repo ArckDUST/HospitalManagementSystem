@@ -1,5 +1,5 @@
 public class Person {
-    private int id;
+    protected int id;
     private static int idGen = 0;
     private String firstName;
     private String lastName;
@@ -81,6 +81,6 @@ public class Person {
         return "Person{" + id +
                 ", firstname='" + firstName + '\'' +
                 ", lastname='" + lastName + '\'' +
-                ", age=" + age + ", gender=" + gender + '}';
+                ", age=" + age + ", gender=" + getGender() + '}';
     }
 }

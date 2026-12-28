@@ -13,6 +13,9 @@ public class Main {
 
         Scanner input = new Scanner(System.in);
 
+        Object obj = doctor;
+        System.out.println(obj);
+
         Person person1 = new Person(input.next(), input.next(), input.nextInt(), input.next());
 
         ArrayList<Person> people = new ArrayList<>();

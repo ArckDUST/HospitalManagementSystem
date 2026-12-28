@@ -18,9 +18,11 @@ public class Patient extends Person{
         return outstandingBalance;
     }
 
+    boolean hasDebt(){
+        return outstandingBalance > 0;
+    }
+
     public Patient(){
-
-
     }
 
     public Patient(String firstName, String lastName, int age, String gender, String diagnosis, double outstandingBalance){
@@ -32,8 +34,8 @@ public class Patient extends Person{
     @Override
     public void displayInfo(){
         super.displayInfo();
-        System.out.println(
-                "Diagnosis: " + diagnosis + ", outstandingBalance: " + outstandingBalance
+        System.out.println("Patient№" + id +
+                ", Diagnosis: " + diagnosis + ", outstandingBalance: " + outstandingBalance
         );
     }
 

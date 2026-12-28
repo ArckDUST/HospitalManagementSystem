@@ -7,7 +7,12 @@ public class Doctor extends Person{
     }
 
     public void setSalary(double salary){
-        this.salary = salary;
+        if(salary >= 0){
+            this.salary = salary;
+        }
+        else{
+            System.out.println("Ehh, I guess he/she ows us...");
+        }
     }
 
     public String getSpecialization(){
@@ -31,7 +36,7 @@ public class Doctor extends Person{
     public void displayInfo(){
         super.displayInfo();
         System.out.println(
-                "Specialization: " + specialization + ", Salary: " + salary
+                "Doctor№" + id + ", Specialization: " + specialization + ", Salary: " + salary
         );
     }
 

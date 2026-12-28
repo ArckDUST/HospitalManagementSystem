@@ -31,6 +31,22 @@ public class Patient extends Person{
         this.outstandingBalance = outstandingBalance;
     }
 
+    public boolean addCharge(double amount){
+        if (amount > 0){
+            outstandingBalance += amount;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean payBill(double amount){
+        if (amount > 0){
+            outstandingBalance -= amount;
+            return true;
+        }
+        return false;
+    }
+
     @Override
     public void displayInfo(){
         super.displayInfo();

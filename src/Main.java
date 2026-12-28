@@ -67,15 +67,89 @@ public class Main {
                 }
                 case 3 -> {
                     for(Department department : departments){
-                        System.out.println(department);
+                        department.displayInfo();
                     }
                 }
                 case 4 -> {
                     for(Appointment appointment : appointments){
-                        System.out.println(appointment);
+                        appointment.displayInfo();
                     }
                 }
-                //case 2, 3, 4, 5 -> complexOptions(scanner, items, vybor);
+                case 5 -> {
+                    int id = choiceInt(input, "Enter ID: ");
+                    Person person = findPatient(patients, id);
+                    if (person == null){
+                        person = findDoctor(doctors, id);
+                    }
+
+                    if (person == null){
+                        System.out.println("There is no person with ID" + id);
+                    }
+                    else{
+                        person.displayInfo();
+                    }
+                }
+                case 6 -> {
+                    int id = choiceInt(input, "Enter patient ID: ");
+                    Patient patient = findPatient(patients, id);
+
+                    if (patient == null){
+                        System.out.println("There is no patient with ID" + id);
+                    }
+                    else{
+                        double amount = choiceDouble(input, "Enter amount: ");
+                        if (patient.addCharge(amount)){
+                            System.out.println("Now he/she ows us " + patient.getOutstandingBalance());
+                        }
+                        else{
+                            System.out.println("Amount must be positive!");
+                        }
+                    }
+                }
+                case 7 -> {
+                    int id = choiceInt(input, "Enter patient ID: ");
+                    Patient patient = findPatient(patients, id);
+
+                    if (patient == null){
+                        System.out.println("There is no patient with ID" + id);
+                    }
+                    else{
+                        double amount = choiceDouble(input, "Enter amount: ");
+                        if (patient.payBill(amount)){
+                            if (!patient.hasDebt()){
+                                System.out.println("Debt free");
+                            }
+                            else{
+                                System.out.println("He/she still ows us " + patient.getOutstandingBalance());
+                            }
+                        }
+                        else{
+                            System.out.println("Amount must be positive!");
+                        }
+                    }
+                }
+                case 8 -> {
+                    int id = choiceInt(input, "Enter doctor ID: ");
+                    Doctor doctor = findDoctor(doctors, id);
+
+                    if (doctor == null){
+                        System.out.println("There is no doctor with ID" + id);
+                    }
+                    else{
+                        input.nextLine();
+
+                        System.out.print("Enter new specialization for " + doctor.getFirstName() + " " + doctor.getLastName() + ": ");
+                        String specialization = input.nextLine();
+
+                        if(specialization.trim().equals("")){
+                            System.out.println("Specialization must not be empty");
+                        }
+                        else{
+                            doctor.setSpecialization(specialization);
+                            System.out.println("Specialization updated!");
+                        }
+                    }
+                }
                 default -> System.out.println("Invalid command, try again.");
             }
         } while(vybor != 0);
@@ -93,4 +167,37 @@ public class Main {
 
         return scanner.nextInt();
     }
+
+    private static double choiceDouble(Scanner scanner, String s) {
+        System.out.print(s);
+
+        while (!scanner.hasNextDouble()) {
+            scanner.next();
+            System.out.print("Input a double value: ");
+        }
+
+        return scanner.nextDouble();
+    }
+
+    private static Patient findPatient(Patient[] patients, int id){
+        for(Patient patient : patients){
+            if (patient.getId() == id){
+                return patient;
+            }
+        }
+
+        return null;
+    }
+
+    private static Doctor findDoctor(Doctor[] doctors, int id){
+        for(Doctor doctor : doctors){
+            if (doctor.getId() == id){
+                return doctor;
+            }
+        }
+
+        return null;
+    }
+
+
 }

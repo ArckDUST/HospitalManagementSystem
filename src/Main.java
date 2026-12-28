@@ -37,6 +37,10 @@ public class Main {
                 new Appointment(patients[1], doctors[1], "2026-12-29", "10:00", "255"),
         };
 
+        Person[] people = {
+                patients[0], patients[1], patients[2], doctors[0], doctors[1], doctors[2]
+        };
+
         int vybor;
         Scanner input = new Scanner(System.in);
 
@@ -49,6 +53,7 @@ public class Main {
             System.out.println("6 — Add a patient charge.");
             System.out.println("7 — Pay a patient bill.");
             System.out.println("8 — Update a doctor’s specialization.");
+            System.out.println("9 — Display all persons.");
             System.out.println("0 — Exit.");
 
             vybor = choiceInt(input, "What do you need?:");
@@ -99,7 +104,7 @@ public class Main {
                     else{
                         double amount = choiceDouble(input, "Enter amount: ");
                         if (patient.addCharge(amount)){
-                            System.out.println("Now he/she ows us " + patient.getOutstandingBalance());
+                            System.out.println("Now he/she owes us " + patient.getOutstandingBalance());
                         }
                         else{
                             System.out.println("Amount must be positive!");
@@ -111,7 +116,7 @@ public class Main {
                     Patient patient = findPatient(patients, id);
 
                     if (patient == null){
-                        System.out.println("There is no patient with ID" + id);
+                        System.out.println("There is no patient with ID " + id);
                     }
                     else{
                         double amount = choiceDouble(input, "Enter amount: ");
@@ -120,11 +125,11 @@ public class Main {
                                 System.out.println("Debt free");
                             }
                             else{
-                                System.out.println("He/she still ows us " + patient.getOutstandingBalance());
+                                System.out.println("He/she still owes us " + patient.getOutstandingBalance());
                             }
                         }
                         else{
-                            System.out.println("Amount must be positive!");
+                            System.out.println("Amount must be positive and not more than " + patient.getOutstandingBalance() + "!");
                         }
                     }
                 }
@@ -133,7 +138,7 @@ public class Main {
                     Doctor doctor = findDoctor(doctors, id);
 
                     if (doctor == null){
-                        System.out.println("There is no doctor with ID" + id);
+                        System.out.println("There is no doctor with ID " + id);
                     }
                     else{
                         input.nextLine();
@@ -148,6 +153,14 @@ public class Main {
                             doctor.setSpecialization(specialization);
                             System.out.println("Specialization updated!");
                         }
+                    }
+                }
+                case 9 -> {
+                    sortById(people);
+
+                    for (Person person : people) {
+                        person.displayInfo();
+                        System.out.println();
                     }
                 }
                 default -> System.out.println("Invalid command, try again.");
@@ -197,6 +210,18 @@ public class Main {
         }
 
         return null;
+    }
+
+    private static void sortById(Person[] people) {
+        for (int i = 0; i < people.length - 1; i++) {
+            for (int j = 0; j < people.length - 1 - i; j++) {
+                if (people[j].getId() > people[j + 1].getId()) {
+                    Person temp = people[j];
+                    people[j] = people[j + 1];
+                    people[j + 1] = temp;
+                }
+            }
+        }
     }
 
 

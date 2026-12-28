@@ -19,11 +19,10 @@ public class Doctor extends Person{
     }
 
     public Doctor(){
-        super.getId();
     }
 
-    public Doctor(String specialization, double salary){
-        this();
+    public Doctor(String firstName, String lastName, int age, String gender, String specialization, double salary){
+        super(firstName, lastName, age, gender);
         this.specialization = specialization;
         this.salary = salary;
     }

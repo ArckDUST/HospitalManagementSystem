@@ -19,13 +19,12 @@ public class Patient extends Person{
     }
 
     public Patient(){
-        super.getId();
+
 
     }
 
-    public Patient(String diagnosis, double outstandingBalance){
-        this();
-        super.getId();
+    public Patient(String firstName, String lastName, int age, String gender, String diagnosis, double outstandingBalance){
+        super(firstName, lastName, age, gender);
         this.diagnosis = diagnosis;
         this.outstandingBalance = outstandingBalance;
     }

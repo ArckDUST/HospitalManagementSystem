@@ -1,5 +1,3 @@
-import javax.print.Doc;
-
 public class Appointment {
     private Patient patient;
     private Doctor doctor;

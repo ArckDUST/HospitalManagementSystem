@@ -41,6 +41,6 @@ public class Patient extends Person{
 
     @Override
     public String toString(){
-        return "Patient: " + super.toString() + ", Diagnosis: " + diagnosis + ", outstandingBalace: " + outstandingBalance;
+        return "Patient: " + super.toString() + ", Diagnosis: " + diagnosis + ", outstandingBalance: " + outstandingBalance;
     }
 }

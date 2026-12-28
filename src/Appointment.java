@@ -12,7 +12,8 @@ public class Appointment {
     public void displayInfo(){
         patient.displayInfo();
         if(patient.hasDebt()){
-            System.out.println("Patient has an outstanding balance, dont help him until he pays. Muhahahahaha. We're evil.");
+            //System.out.println("Patient has an outstanding balance, dont help him until he pays. Muhahahahaha. We're evil.");
+            System.out.println("Patient has an outstanding balance.");
         }
         doctor.displayInfo();
         details.displayInfo();

@@ -88,7 +88,7 @@ public class Main {
                     }
 
                     if (person == null){
-                        System.out.println("There is no person with ID" + id);
+                        System.out.println("There is no person with ID " + id);
                     }
                     else{
                         person.displayInfo();
@@ -99,12 +99,12 @@ public class Main {
                     Patient patient = findPatient(patients, id);
 
                     if (patient == null){
-                        System.out.println("There is no patient with ID" + id);
+                        System.out.println("There is no patient with ID " + id);
                     }
                     else{
                         double amount = choiceDouble(input, "Enter amount: ");
                         if (patient.addCharge(amount)){
-                            System.out.println("Now he/she owes us " + patient.getOutstandingBalance());
+                            System.out.println("Debt: " + patient.getOutstandingBalance());
                         }
                         else{
                             System.out.println("Amount must be positive!");
@@ -125,7 +125,7 @@ public class Main {
                                 System.out.println("Debt free");
                             }
                             else{
-                                System.out.println("He/she still owes us " + patient.getOutstandingBalance());
+                                System.out.println("Debt: " + patient.getOutstandingBalance());
                             }
                         }
                         else{

@@ -11,7 +11,8 @@ public class Doctor extends Person{
             this.salary = salary;
         }
         else{
-            System.out.println("Ehh, I guess he/she ows us...");
+            //System.out.println("Ehh, I guess he/she ows us...");
+            System.out.println("Salary must not be negative.");
         }
     }
 
@@ -36,7 +37,7 @@ public class Doctor extends Person{
     public void displayInfo(){
         super.displayInfo();
         System.out.println(
-                "Doctor№" + id + ", Specialization: " + specialization + ", Salary: " + salary
+                "Doctor№" + id + getFirstName() + getLastName() + ", Specialization: " + specialization + ", Salary: " + salary
         );
     }
 

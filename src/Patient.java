@@ -1,4 +1,4 @@
-public class Patient extends Person implements Billiable{
+public class Patient extends Person implements Billable{
     private String diagnosis;
     private double outstandingBalance;
 
@@ -52,7 +52,7 @@ public class Patient extends Person implements Billiable{
     @Override
     public void displayInfo(){
         super.displayInfo();
-        System.out.println("Patient№" + id +
+        System.out.println("Patient№" + id + getFirstName() + getLastName() +
                 ", Diagnosis: " + diagnosis + ", outstandingBalance: " + outstandingBalance
         );
     }

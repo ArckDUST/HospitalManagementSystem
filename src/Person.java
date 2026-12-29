@@ -12,22 +12,37 @@ public class Person {
 
     public Person(String firstName, String lastName, int age, String gender){
         this();
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.age = age;
+        setFirstName(firstName);
+        setLastName(lastName);
+        setAge(age);
         setGender(gender);
     }
 
     public void setFirstName(String firstName){
-        this.firstName = firstName;
+        if (firstName.trim().equals("")){
+            System.out.println("First name must not be blank.");
+        }
+        else{
+            this.firstName = firstName;
+        }
     }
 
     public void setLastName(String lastName){
-        this.lastName = lastName;
+        if (lastName.trim().equals("")){
+            System.out.println("Last name must not be blank.");
+        }
+        else{
+            this.lastName = lastName;
+        }
     }
 
     public void setAge(int age){
-        this.age = age;
+        if (age < 0 || age > 120){
+            System.out.println("Age must be from 0 to 120.");
+        }
+        else{
+            this.age = age;
+        }
     }
 
     public int getId(){
